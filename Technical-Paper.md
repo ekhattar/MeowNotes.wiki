@@ -11,13 +11,13 @@ The source code for MeowNotes is found in the `meownotes/` folder.
 ![MeowNotes app](https://github.com/ekhattar/MeowNotes/blob/master/documentation/diagrams/meownotes-app.png)
 **Figure 1: MeowNotes app structure**
 
-The MeowNotes Flask app is created in `meownotes/__init__.py` based on the blueprint defined in `meownotes/pawprint.py`.
+The MeowNotes [Flask](http://flask.pocoo.org/) app is created in `meownotes/__init__.py` based on the [blueprint](http://flask.pocoo.org/docs/1.0/blueprints/) defined in `meownotes/pawprint.py`.
 
 ### Backend
 
 The blueprint makes use of all the backend logic in `meownotes/dbquery.py` as well as some utils from `meownotes/utils.py`.
 
-The backend queries the SQLite database `meownotes.db` using SQL queries that are prepared from predefined templates (e.g., `INSERT INTO TABLE (COLS) VALUES (VALS)`) given inputs using the function `prepare_query()` in `meownotes/dbquery.py`.
+The backend queries the [SQLite database](https://www.sqlite.org/index.html) `meownotes/meownotes.db` using SQL queries that are prepared from predefined templates (e.g., `INSERT INTO TABLE (COLS) VALUES (VALS)`) given inputs using the function `prepare_query()` in `meownotes/dbquery.py`.
 
 For conditional SQL `SELECT`, `INSERT`, and `DELETE`, the function supports multiple match types:
 
@@ -25,9 +25,9 @@ For conditional SQL `SELECT`, `INSERT`, and `DELETE`, the function supports mult
 - **partial matches** (e.g., `... WHERE col LIKE '%val'`)
 - **multiple column matches** (e.g., `...WHERE 'val' in (col, col2)`)
 
-Multiple conditions can also be specified in order to form more precise queries, e.g., `WHERE ... AND ...`.
+Multiple conditions can also be specified in order to form more precise queries, e.g., `... WHERE ... AND ...`.
 
-For MeowNotes, there are two main objects of interest: `users` and `notes` (each have a db table).
+For MeowNotes, there are two main objects of interest: `users` and `notes` (each have a database table).
 In `dbquery.py`, the raw database results are parsed with `parse_user()` and `parse_note()` to return dicts of the respective formats using the database columns:
 
 ```python
@@ -48,8 +48,6 @@ note = {
 }
 ```
 
-These are then used in `pawprint.py` when processing database call results.
-
 ### Frontend
 
 Based on the routes defined in the blueprint with the decorators `@MEOW_BP.route("/...")`, MeowNotes returns either one of the frontend templates under the `templates/...` folder or redirects to a different route based on the logic defined.
@@ -59,6 +57,29 @@ The parent template contains the simple menu navigation and static imports for t
 There are a total of 6 child templates for MeowNotes that represent the distinct views/features of the app.
 
 Screenshots of the different MeowNotes views possible are shown in the [readme screenshots section](https://github.com/ekhattar/MeowNotes#screenshots).
+
+Once retrieved, the database data in the format above (see previous section) is returned to the frontend as defined in the blueprint to be displayed directly in the HTML templates like in the example shown below.
+Here, `data` is passed from Flask during `render_template("TEMPLATE_NAME.html", data=RETRIEVED_DATA)`.
+
+```html
+      <div class="col my-auto">
+        <div class="note-metadata">
+          <h1>{{ data['title'] }}</h1>
+          <h5>date created: {{ data['ui_date'] }}</h5>
+          <p>tags: {{ data['tags'] }}</p>
+        </div>
+      </div>
+```
+
+Other templates such as the [dashboard](https://github.com/ekhattar/MeowNotes/blob/master/meownotes/templates/dashboard.html) and the [search](https://github.com/ekhattar/MeowNotes/blob/master/meownotes/templates/search.html) results iterate through the retrieved database notes and for each one generate the specified HTML, like shown below.
+
+```html
+{% for note in data %}
+<div>
+  ...
+</div>
+{% endfor %}
+```
 
 ### Routing
 
@@ -78,12 +99,14 @@ This means that for a new user, they simply must enter a username and password t
 
 Note that the raw password is never stored in the database, instead `check_password_hash()` and `generate_password_hash` from Werkzeug are used to compare and store the passwords.
 
-This combined sign up and login was an intentional decision to simplify the app.
+At first, I had been storing the passwords in raw form, but decided to instead use hashing to have better security.
+
+The combined sign up and login was an intentional decision to simplify the app.
 
 ## Complete landscape
 
 To setup and install MeowNotes, the utility `make` can be used for the tasks defined in the `Makefile`.
-These include tasks to:
+These include the following tasks:
 
 - create the virtualenv and install dependencies (`flask`, `python-dateutil`, `uwsgi`, `pylint`, `pytest`)
 - (re)create the SQLite database (deletes data and recreates tables based on the schema `meownotes/meownotes-schema.sql`)
@@ -94,11 +117,20 @@ These include tasks to:
 - run MeowNotes in 3 modes (debug on port 5000, prod with Werkzeug on port 8000, and prod with uWSGI on port 8000 - see [readme](https://github.com/ekhattar/MeowNotes/blob/master/README.md#start-meownotes-locally))
   - the debug mode shows additional output and live reload on change, thus making for easier development and debugging
 
-MeowNotes can be run locally using either Flask's built-in server `Werkzeug` or the `uWSGI` server, whose entrypoint is in `wsgi.py`.
+I chose to use `make` in order to simplify the process and make shortcuts for myself and others.
+This made local development and debugging easier.
 
-The `uWSGI` environment is the same as for the [MeowNotes app deployed and hosted from pythonanywhere](http://ekhattar.pythonanywhere.com/). This is why I decided to also have the uWSGI server option locally because anyways I needed to make the `wsgi.py` file and I could make sure it would run on pythonanywhere.
+MeowNotes can be run locally using either Flask's built-in server [Werkzeug](https://pypi.org/project/Werkzeug/) or the [uWSGI](https://uwsgi-docs.readthedocs.io/en/latest/) server, whose entrypoint is `wsgi.py`.
+
+The `uWSGI` environment is the same as for the [MeowNotes app deployed and hosted from pythonanywhere](http://ekhattar.pythonanywhere.com/).
+This is why I decided to also have the uWSGI server option locally because anyways I needed to make the `wsgi.py` file and I could make sure it would run on pythonanywhere, [which uses uWSGI](https://blog.pythonanywhere.com/36/).
 
 ![Overview](https://github.com/ekhattar/MeowNotes/blob/master/documentation/diagrams/complete-diagram.png)
 **Figure 3: Overview**
 
 The entire landscape is shown above in the figure.
+
+For the deployment to pythonanywhere, I cloned this github repo and created a virtualenv with python 3.6, as that's the version I have locally installed (whereas pythonanywhere has up to python 3.7).
+I configured MeowNotes to use the virtualenv created and replaced the `wsgi.py` file content in the pythonanywhere settings with the content of my `wsgi.py` file.
+
+
