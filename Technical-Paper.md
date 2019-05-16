@@ -58,13 +58,13 @@ The templates are all based on the parent template `templates/meownotes.html` an
 The parent template contains the simple menu navigation and static imports for the content in `meownotes/static/css` and `meownotes/static/js`.
 There are a total of 6 child templates for MeowNotes that represent the distinct views/features of the app.
 
-Screenshots of the different MeowNotes views possible are shown in the [readme #screenshots](https://github.com/ekhattar/MeowNotes#screenshots).
+Screenshots of the different MeowNotes views possible are shown in the [readme screenshots section](https://github.com/ekhattar/MeowNotes#screenshots).
 
 ### Routing
 
 There are 12 routes defined in the `pawprint` blueprint, along with the default Flask route for static content `/static`.
 Below, the routes are shown indicating which ones also accept `POST` requests with data (and not just the default `GET`).
-What happens after browser navigation to each route is described in more detail in the [readme #routes](https://github.com/ekhattar/MeowNotes#routes) as well as in comments directly in the code.
+What happens after browser navigation to each route is described in more detail in the [readme routes section](https://github.com/ekhattar/MeowNotes#routes) as well as in comments directly in the code.
 
 ![Routes](https://github.com/ekhattar/MeowNotes/blob/master/documentation/flask-routes.png)
 **Figure 2: Flask routes**
