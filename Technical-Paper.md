@@ -124,11 +124,11 @@ This means that for a new user, they simply must enter a username and password t
 - if the username **exists** and the password is **correct**, they then login to see the MeowNotes dashboard
 - if the username **does not yet exist**, then a new account is created for the user and the hashed password is stored in the `users` table for that user
 
+This combined sign up and login was an intentional decision I made to simplify the app.
+
 Note that the raw password is never stored in the database, instead `check_password_hash()` and `generate_password_hash` from Werkzeug are used to compare and store the passwords.
 
 At first, I had been storing the passwords in raw form, but decided to instead use hashing to have better security.
-
-The combined sign up and login was an intentional decision to simplify the app.
 
 ## Complete landscape
 
