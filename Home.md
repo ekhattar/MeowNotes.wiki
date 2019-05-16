@@ -1,6 +1,6 @@
 # Welcome to MeowNotes!
 
-See the [technical paper](https://github.com/ekhattar/MeowNotes/wiki/Technical-Paper).
+➡️ See the [technical paper](https://github.com/ekhattar/MeowNotes/wiki/Technical-Paper).
 
 -----
 
