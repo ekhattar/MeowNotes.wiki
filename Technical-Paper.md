@@ -170,6 +170,7 @@ This is why I decided to also have the uWSGI server option locally because anywa
 The entire landscape is shown above in the figure.
 
 For the deployment to pythonanywhere, I cloned this github repo and created a virtualenv with python 3.6, as that's the version I have locally installed (whereas pythonanywhere has up to python 3.7).
+
 I configured MeowNotes to use the virtualenv created and replaced the `wsgi.py` file content in the pythonanywhere settings with the content of my `wsgi.py` file.
 
 
