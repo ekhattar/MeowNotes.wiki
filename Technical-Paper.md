@@ -25,7 +25,7 @@ For conditional SQL `SELECT`, `INSERT`, and `DELETE`, the function supports mult
 - **partial matches** (e.g., `... WHERE col LIKE '%val'`)
 - **multiple column matches** (e.g., `...WHERE 'val' in (col, col2)`)
 
-Multiple conditions can also be specified in order to form more precise queries.
+Multiple conditions can also be specified in order to form more precise queries, e.g., `WHERE ... AND ...`.
 
 For MeowNotes, there are two main objects of interest: `users` and `notes` (each have a db table).
 In `dbquery.py`, the raw database results are parsed with `parse_user()` and `parse_note()` to return dicts of the respective formats using the database columns:
