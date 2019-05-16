@@ -2,7 +2,7 @@
 
 MeowNotes is a simple note-taking app for cat lovers.
 
-Contents:
+**Contents**
 
 - [Architecture](#architecture)
   - [Overview](#overview)
