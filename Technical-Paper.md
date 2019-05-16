@@ -17,7 +17,8 @@ The MeowNotes [Flask](http://flask.pocoo.org/) app is created in `meownotes/__in
 
 The blueprint makes use of all the backend logic in `meownotes/dbquery.py` as well as some utils from `meownotes/utils.py`.
 
-The backend queries the [SQLite database](https://www.sqlite.org/index.html) `meownotes/meownotes.db` using SQL queries that are prepared from predefined templates (e.g., `INSERT INTO TABLE (COLS) VALUES (VALS)`) given inputs using the function `prepare_query()` in `meownotes/dbquery.py`.
+The backend queries the [SQLite database](https://www.sqlite.org/index.html) `meownotes/meownotes.db` using SQL queries that are prepared from predefined templates (e.g., `INSERT INTO TABLE (COLS) VALUES (VALS)`).
+These queries are generated given a table name and inputs using the function `prepare_query()` in `meownotes/dbquery.py`.
 
 For conditional SQL `SELECT`, `INSERT`, and `DELETE`, the function supports multiple match types:
 
@@ -27,7 +28,12 @@ For conditional SQL `SELECT`, `INSERT`, and `DELETE`, the function supports mult
 
 Multiple conditions can also be specified in order to form more precise queries, e.g., `... WHERE ... AND ...`.
 
+I made the decision to generate SQL queries in this form as I wanted to create something that was easily reusable.
+
 For MeowNotes, there are two main objects of interest: `users` and `notes` (each have a database table).
+
+In order to interact with these objects, I defined additional helper functions in `dbquery.py` that would provide certain interactions such as creating, retrieving, or deleting a user (e.g., `get_user_by_name()`, `get_user_by_id()`) or note.
+
 In `dbquery.py`, the raw database results are parsed with `parse_user()` and `parse_note()` to return dicts of the respective formats using the database columns:
 
 ```python
