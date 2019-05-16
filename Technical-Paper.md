@@ -27,7 +27,7 @@ For conditional SQL `SELECT`, `INSERT`, and `DELETE`, the function supports mult
 - **multiple column matches** (e.g., `...WHERE 'val' in (col, col2)`)
 
 Multiple conditions can also be specified in order to form more precise queries, e.g., `... WHERE ... AND ...`.
-I made the decision to generate SQL queries in this form as I wanted to create something that was easily reusable.
+I made the decision to generate SQL queries in this form as I wanted to create something that was easily reusable and would support different use cases, e.g., particular search conditions.
 
 For MeowNotes, there are two main objects of interest: `users` and `notes` (each have a database table).
 In order to interact with these objects, I defined additional helper functions in `dbquery.py` that would provide certain interactions such as creating, retrieving, or deleting a user (e.g., `get_user_by_name()`, `get_user_by_id()`) or note.
