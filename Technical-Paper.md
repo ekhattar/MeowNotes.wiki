@@ -85,6 +85,25 @@ Other templates such as the [dashboard](https://github.com/ekhattar/MeowNotes/bl
 {% endfor %}
 ```
 
+This is an advantage of using Flask and its [Jinja](http://flask.pocoo.org/docs/1.0/templating/) templates, as I could generate the necessary HTML programmatically based on the number of results.
+
+I also used conditional logic in the templates in other cases, such as determining whether the menu shows "login" or "logout" to users.
+
+```html
+        {% if menu_item == 'logout' %}
+        <form method="POST" action="{{ url_for('pawprint.search') }}">
+            <div class="input-group">
+                <input type="text" id="search" name="search" class="form-control mr-1 meownotes-input"
+                    placeholder="search" required="">
+                <span class="input-group-btn">
+                    <button class="meownotes-button btn btn-med btn-primary btn-block" type="submit" data-toggle="tooltip" title="search for a note"><i class="fas fa-search"></i>
+                    </button>
+                </span>
+            </div>
+        </form>
+        {% endif %}
+```
+
 ### Routing
 
 There are 12 routes defined in the `pawprint` blueprint, along with the default Flask route for static content `/static`.
