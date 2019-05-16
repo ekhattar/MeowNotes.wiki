@@ -6,6 +6,10 @@ Contents:
 
 - [Architecture](#architecture)
   - [Overview](#overview)
+  - [Backend](#backend)
+  - [Frontend](#frontend)
+  - [Routing](#routing)
+- [Complete landscape](#complete-landscape)
 
 ## Architecture
 
