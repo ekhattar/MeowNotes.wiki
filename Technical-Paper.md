@@ -86,9 +86,9 @@ To setup and install MeowNotes, the utility `make` can be used for the tasks def
 These include tasks to:
 
 - create the virtualenv and install dependencies (`flask`, `python-dateutil`, `uwsgi`, `pylint`, `pytest`)
-- (re)create the SQLite database
-- test using `pytest`
-- lint using `pylint` with the config from the `.pylintrc` file
+- (re)create the SQLite database (deletes data and recreates tables based on the schema `meownotes/meownotes-schema.sql`)
+- test using `pytest` with basic smoke tests to ensure that nothing broke while I was working on it
+- lint using `pylint` with the config from the `.pylintrc` file in order to ensure static code quality
 - run MeowNotes in 3 modes (debug on port 5000, prod with Werkzeug on port 8000, and prod with uWSGI on port 8000 - see [readme](https://github.com/ekhattar/MeowNotes/blob/master/README.md#start-meownotes-locally))
 
 MeowNotes can be run locally using either Flask's built-in server `Werkzeug` or the `uWSGI` server, whose entrypoint is in `wsgi.py`.
