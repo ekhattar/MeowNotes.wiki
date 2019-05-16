@@ -2,6 +2,11 @@
 
 MeowNotes is a simple note-taking app for cat lovers.
 
+Contents:
+
+- [Architecture](#architecture)
+  - [Overview](#overview)
+
 ## Architecture
 
 The source code for MeowNotes is found in the `meownotes/` folder.
