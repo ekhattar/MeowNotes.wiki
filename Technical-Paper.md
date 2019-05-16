@@ -58,6 +58,8 @@ The templates are all based on the parent template `templates/meownotes.html` an
 The parent template contains the simple menu navigation and static imports for the content in `meownotes/static/css` and `meownotes/static/js`.
 There are a total of 6 child templates for MeowNotes that represent the distinct views/features of the app.
 
+Screenshots of the different MeowNotes views possible are shown in the [readme #screenshots](https://github.com/ekhattar/MeowNotes#screenshots).
+
 ### Routing
 
 There are 12 routes defined in the `pawprint` blueprint, along with the default Flask route for static content `/static`.
@@ -87,7 +89,7 @@ These include tasks to:
 - (re)create the SQLite database
 - test using `pytest`
 - lint using `pylint` with the config from the `.pylintrc` file
-- run MeowNotes in 3 modes (debug on port 5000, prod with Werkzeug on port 8000, and prod with uWSGI on port 8000)
+- run MeowNotes in 3 modes (debug on port 5000, prod with Werkzeug on port 8000, and prod with uWSGI on port 8000 - see [readme](https://github.com/ekhattar/MeowNotes/blob/master/README.md#start-meownotes-locally))
 
 MeowNotes can be run locally using either Flask's built-in server `Werkzeug` or the `uWSGI` server, whose entrypoint is in `wsgi.py`.
 
