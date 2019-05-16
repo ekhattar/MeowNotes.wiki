@@ -17,7 +17,7 @@ The MeowNotes [Flask](http://flask.pocoo.org/) app is created in `meownotes/__in
 
 The blueprint makes use of all the backend logic in `meownotes/dbquery.py` as well as some utils from `meownotes/utils.py`.
 
-The backend queries the [SQLite database](https://www.sqlite.org/index.html) `meownotes/meownotes.db` using SQL queries that are prepared from predefined templates (e.g., `INSERT INTO TABLE (COLS) VALUES (VALS)`).
+The backend interacts with the [SQLite database](https://www.sqlite.org/index.html) `meownotes/meownotes.db` using SQL queries that are prepared from predefined templates (e.g., `INSERT INTO TABLE (COLS) VALUES (VALS)`).
 These queries are generated given a table name and inputs using the function `prepare_query()` in `meownotes/dbquery.py`.
 
 For conditional SQL `SELECT`, `INSERT`, and `DELETE`, the function supports multiple match types:
