@@ -83,7 +83,7 @@ This combined sign up and login was an intentional decision to simplify the app.
 To setup and install MeowNotes, the utility `make` can be used for the tasks defined in the `Makefile`.
 These include tasks to create the virtualenv and install dependencies, (re)create the SQLite database, test, lint, and run MeowNotes in 3 modes (debug, prod with Werkzeug, and prod with uWSGI).
 
-MeowNotes can be run locally using either Flask's built-in server `Werkzeug` or the `uWSGI` server, whose entrypoint is in `wsgi/py`.
+MeowNotes can be run locally using either Flask's built-in server `Werkzeug` or the `uWSGI` server, whose entrypoint is in `wsgi.py`.
 
 The `uWSGI` environment is the same as for the [MeowNotes app deployed and hosted from pythonanywhere](http://ekhattar.pythonanywhere.com/).
 
