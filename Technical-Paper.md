@@ -119,7 +119,10 @@ This made it easier for local development by not needing to rely on internet acc
 ### Routing
 
 There are 12 routes defined in the `pawprint` blueprint, along with the default Flask route for static content `/static`.
-Below, the routes are shown indicating which ones also accept `POST` requests with data (and not just the default `GET`).
+
+Below, the endpoints are shown indicating which ones also accept `POST` requests with data (and not just the default `GET`).
+These are used when form data needed to be sent, e.g., for login/sign up, creating notes, updating notes.
+For deleting notes, a `POST` request was used as the "delete" button was implemented as a form with a hidden input field containing the note id that was generated as part of the Jinja template for each note card on the dashboard as well as on the single note view.
 
 What happens after browser navigation to each route is described in more detail in the [readme routes section](https://github.com/ekhattar/MeowNotes#routes) as well as in comments directly in the code.
 
