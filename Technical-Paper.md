@@ -111,12 +111,13 @@ This made it easier for local development by not needing to rely on internet acc
 
 There are 12 routes defined in the `pawprint` blueprint, along with the default Flask route for static content `/static`.
 Below, the routes are shown indicating which ones also accept `POST` requests with data (and not just the default `GET`).
+
 What happens after browser navigation to each route is described in more detail in the [readme routes section](https://github.com/ekhattar/MeowNotes#routes) as well as in comments directly in the code.
 
 ![Routes](https://github.com/ekhattar/MeowNotes/blob/master/documentation/flask-routes.png)
 **Figure 2: Flask routes**
 
-What is special in MeowNotes is that the login functionality is combined with the sign up.
+What is notable in MeowNotes is that the login functionality is combined with the sign up.
 This means that for a new user, they simply must enter a username and password that is not used in the landing page form.
 
 - if the username **exists** and the password is **does not match** the one stored, the user is returned to the landing page where they see an error message below the form
