@@ -104,6 +104,9 @@ I also used conditional logic in the templates in other cases, such as determini
         {% endif %}
 ```
 
+Note that for the static files, I made the decision to include Bootstrap CSS & JS directly instead of using a CDN.
+This made it easier for local development by not needing to rely on internet access.
+
 ### Routing
 
 There are 12 routes defined in the `pawprint` blueprint, along with the default Flask route for static content `/static`.
