@@ -104,7 +104,7 @@ I also used conditional logic in the templates in other cases, such as determini
         {% endif %}
 ```
 
-Note that for the static files, I made the decision to include Bootstrap CSS & JS directly instead of using a CDN.
+Note that for the static files, I made the decision to include Bootstrap CSS & JS directly instead of using a CDN together with its dependencies (e.g., jQuery).
 This made it easier for local development by not needing to rely on internet access.
 
 ### Routing
